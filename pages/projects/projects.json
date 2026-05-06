@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "项目",
+  "navigationBarBackgroundColor": "#fff",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "project-card": "/components/project-card/project-card"
+  }
+}

@@ -1,0 +1,127 @@
+<!--pages/settings/settings.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <!-- 外观设置 -->
+  <view class="section">
+    <view class="section-title">外观</view>
+    
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">深色模式</text>
+        <text class="setting-desc">夜间使用更舒适</text>
+      </view>
+      <switch checked="{{darkMode}}" bindchange="onDarkModeChange" color="#667eea" />
+    </view>
+  </view>
+
+  <!-- 提醒设置 -->
+  <view class="section">
+    <view class="section-title">提醒</view>
+    
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">默认提醒时间</text>
+        <text class="setting-desc">任务截止前的默认提醒</text>
+      </view>
+      <picker 
+        range="{{remindOptions}}" 
+        range-key="label"
+        value="{{remindTimeIndex}}" 
+        bindchange="onRemindTimeChange"
+      >
+        <view class="picker-value">
+          {{remindTimeLabel}}
+          <icon type="waiting" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">每日摘要</text>
+        <text class="setting-desc">每天推送今日任务清单</text>
+      </view>
+      <switch checked="{{dailySummary}}" bindchange="onDailySummaryChange" color="#667eea" />
+    </view>
+    
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">周预览</text>
+        <text class="setting-desc">每周日推送下周预览</text>
+      </view>
+      <switch checked="{{weeklyPreview}}" bindchange="onWeeklyPreviewChange" color="#667eea" />
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="section">
+    <view class="section-title">数据管理</view>
+
+    <view class="setting-item" bindtap="onExportData">
+      <view class="setting-info">
+        <text class="setting-label">导出数据</text>
+        <text class="setting-desc">将数据复制到剪贴板</text>
+      </view>
+      <icon type="waiting" size="14" color="#999"></icon>
+    </view>
+
+    <view class="setting-item" bindtap="onImportData">
+      <view class="setting-info">
+        <text class="setting-label">导入数据</text>
+        <text class="setting-desc">从剪贴板恢复数据</text>
+      </view>
+      <icon type="waiting" size="14" color="#999"></icon>
+    </view>
+
+    <view class="setting-item danger" bindtap="onClearData">
+      <view class="setting-info">
+        <text class="setting-label">清空所有数据</text>
+        <text class="setting-desc">删除所有任务和项目</text>
+      </view>
+      <icon type="clear" size="14" color="#e74c3c"></icon>
+    </view>
+  </view>
+
+  <!-- 账号 -->
+  <view class="section">
+    <view class="section-title">账号</view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">当前用户</text>
+        <text class="setting-desc">{{userInfo.nickname || userInfo.username}}</text>
+      </view>
+    </view>
+
+    <view class="setting-item danger" bindtap="onLogout">
+      <view class="setting-info">
+        <text class="setting-label">退出登录</text>
+        <text class="setting-desc">切换账号或重新登录</text>
+      </view>
+      <icon type="clear" size="14" color="#e74c3c"></icon>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section">
+    <view class="section-title">关于</view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">版本</text>
+        <text class="setting-desc">1.0.0</text>
+      </view>
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">适用对象</text>
+        <text class="setting-desc">IB DP阶段学生</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip">
+    <text>所有数据存储在本地，请定期导出备份</text>
+  </view>
+</view>

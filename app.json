@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/daily/daily",
+    "pages/weekly/weekly",
+    "pages/task-edit/task-edit",
+    "pages/task-detail/task-detail",
+    "pages/projects/projects",
+    "pages/project-edit/project-edit",
+    "pages/project-detail/project-detail",
+    "pages/cas/cas",
+    "pages/cas-edit/cas-edit",
+    "pages/cas-detail/cas-detail",
+    "pages/reminder/reminder",
+    "pages/settings/settings",
+    "pages/ai-plan/ai-plan"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "IB日程管理",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#667eea",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/daily/daily",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/weekly/weekly",
+        "text": "本周"
+      },
+      {
+        "pagePath": "pages/projects/projects",
+        "text": "项目"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

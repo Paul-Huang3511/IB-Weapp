@@ -1,0 +1,49 @@
+<!--pages/login/login.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <view class="login-card">
+    <view class="logo-section">
+      <text class="logo-icon">📅</text>
+      <text class="app-title">IB日程管理</text>
+      <text class="app-subtitle">高效规划，轻松应对IB挑战</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-item">
+        <text class="label">用户名</text>
+        <input
+          class="input"
+          value="{{username}}"
+          placeholder="请输入用户名"
+          bindinput="onUsernameInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">密码</text>
+        <input
+          class="input"
+          value="{{password}}"
+          placeholder="请输入密码"
+          password="{{true}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="checkbox-wrapper" bindtap="onToggleRemember">
+          <view class="checkbox {{rememberMe ? 'checked' : ''}}">
+            <text class="check-mark" wx:if="{{rememberMe}}">✓</text>
+          </view>
+          <text class="checkbox-label">记住密码</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="login-btn" bindtap="onLogin">登录</button>
+
+    <view class="register-hint">
+      <text>还没有账号？</text>
+      <text class="register-link" bindtap="onRegister">立即注册</text>
+    </view>
+  </view>
+</view>

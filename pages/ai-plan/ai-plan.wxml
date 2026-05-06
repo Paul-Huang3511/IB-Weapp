@@ -1,0 +1,240 @@
+<!--pages/ai-plan/ai-plan.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="back-btn" bindtap="onGoBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">
+      <text>AI学习计划</text>
+    </view>
+    <view class="header-date">
+      <text>{{currentDateString}}</text>
+    </view>
+  </view>
+
+  <!-- 任务概况 -->
+  <view class="task-summary">
+    <view class="summary-card">
+      <view class="summary-item">
+        <text class="summary-value">{{totalTasks}}</text>
+        <text class="summary-label">总学习任务</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-value">{{totalProjects}}</text>
+        <text class="summary-label">长期项目</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-value">{{pendingTasks}}</text>
+        <text class="summary-label">待完成</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-value">{{completedTasks}}</text>
+        <text class="summary-label">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无任务提示 -->
+  <view class="empty-state" wx:if="{{totalTasks === 0}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无任务</text>
+    <text class="empty-hint">请先在"今日"或"长期项目"页面添加任务</text>
+    <button class="btn-primary" bindtap="onGoBack">去添加任务</button>
+  </view>
+
+  <!-- 日历视图 -->
+  <view class="calendar-container" wx:if="{{totalTasks > 0 && !showDayDetail}}">
+    <!-- 月份导航 -->
+    <view class="month-nav">
+      <view class="nav-btn prev" bindtap="onPrevMonth">‹</view>
+      <view class="month-title">{{currentYear}}年{{currentMonth + 1}}月</view>
+      <view class="nav-btn next" bindtap="onNextMonth">›</view>
+    </view>
+
+    <!-- 星期标题 -->
+    <view class="weekdays">
+      <view class="weekday">日</view>
+      <view class="weekday">一</view>
+      <view class="weekday">二</view>
+      <view class="weekday">三</view>
+      <view class="weekday">四</view>
+      <view class="weekday">五</view>
+      <view class="weekday">六</view>
+    </view>
+
+    <!-- 日历格子 -->
+    <view class="calendar-grid">
+      <view
+        class="calendar-day {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}} {{item.hasPlan ? 'has-plan' : ''}}"
+        wx:for="{{calendarDays}}"
+        wx:key="date"
+        bindtap="onDateTap"
+        data-date="{{item.date}}"
+        data-date-string="{{item.dateString}}"
+      >
+        <view class="day-number">{{item.day}}</view>
+        <view class="task-indicator" wx:if="{{item.taskCount > 0}}">
+          <text class="task-dot"></text>
+          <text class="task-count">{{item.taskCount}}</text>
+        </view>
+        <view class="plan-badge" wx:if="{{item.hasPlan}}">✓</view>
+      </view>
+    </view>
+
+    <!-- 生成按钮 -->
+    <view class="generate-section">
+      <view class="generate-info">
+        <text class="generate-title">AI智能规划</text>
+        <text class="generate-desc">分析所有任务（包括长期项目），生成本月学习计划</text>
+      </view>
+      <button class="btn-generate" bindtap="onGenerateAllPlans" disabled="{{isGenerating}}">
+        <text wx:if="{{!isGenerating}}">🤖 生成本月计划</text>
+        <text wx:else>生成中...</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 日详情视图 -->
+  <view class="day-detail-container" wx:if="{{showDayDetail}}">
+    <!-- 日期标题 -->
+    <view class="day-header">
+      <view class="back-btn-small" bindtap="onBackToCalendar">
+        <text class="back-icon">← 返回日历</text>
+      </view>
+      <view class="day-title">
+        <text>{{selectedDateString}}</text>
+      </view>
+      <view class="day-actions">
+        <button class="btn-add-day-task" bindtap="onAddDayTask">+ 添加</button>
+        <button class="btn-edit-day" bindtap="onEditDayPlan">编辑</button>
+      </view>
+    </view>
+
+    <!-- 学习规则提示 -->
+    <view class="study-rule-tip" wx:if="{{dailyPlan && dailyPlan.studyRule}}">
+      <text class="rule-icon">📚</text>
+      <text class="rule-text">{{dailyPlan.studyRule}}</text>
+    </view>
+
+    <!-- 无计划提示 -->
+    <view class="empty-plan" wx:if="{{!dailyPlan}}">
+      <text class="empty-plan-icon">📅</text>
+      <text class="empty-plan-text">该日期暂无AI规划</text>
+      <text class="empty-plan-hint">请先点击"生成本月计划"按钮</text>
+    </view>
+
+    <!-- 计划内容 -->
+    <view wx:if="{{dailyPlan}}">
+
+    <!-- 任务统计 -->
+    <view class="day-statistics">
+      <view class="stat-item">
+        <text class="stat-value">{{dailyPlan.totalTasks}}</text>
+        <text class="stat-label">总任务</text>
+      </view>
+      <view class="stat-item high">
+        <text class="stat-value">{{dailyPlan.highTasksCount}}</text>
+        <text class="stat-label">高优先级</text>
+      </view>
+      <view class="stat-item medium">
+        <text class="stat-value">{{dailyPlan.mediumTasksCount}}</text>
+        <text class="stat-label">中优先级</text>
+      </view>
+      <view class="stat-item low">
+        <text class="stat-value">{{dailyPlan.lowTasksCount}}</text>
+        <text class="stat-label">低优先级</text>
+      </view>
+    </view>
+
+    <!-- 建议提示 -->
+    <view class="suggestions-section" wx:if="{{dailyPlan.suggestions.length > 0}}">
+      <text class="section-title">智能建议</text>
+      <view class="suggestion-list">
+        <view
+          class="suggestion-item {{item.type}}"
+          wx:for="{{dailyPlan.suggestions}}"
+          wx:key="index"
+        >
+          <text class="suggestion-icon">{{item.type === 'warning' ? '⚠️' : item.type === 'info' ? '💡' : '✅'}}</text>
+          <text class="suggestion-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 时间段安排 -->
+    <view class="time-slots-section">
+      <text class="section-title">时间安排</text>
+      <view class="time-slots">
+        <view
+          class="time-slot"
+          wx:for="{{dailyPlan.timeSlots}}"
+          wx:key="period"
+        >
+          <view class="slot-header">
+            <view class="slot-period">{{item.period}}</view>
+            <view class="slot-focus">{{item.focus}}</view>
+          </view>
+          <view class="slot-tasks" wx:if="{{item.tasks.length > 0}}">
+            <view
+              class="slot-task"
+              wx:for="{{item.tasks}}"
+              wx:for-item="task"
+              wx:key="id"
+              bindtap="onTaskTap"
+              data-id="{{task.id}}"
+            >
+              <view class="task-priority {{task.priority === '高' ? 'high' : task.priority === '中' ? 'medium' : 'low'}}"></view>
+              <view class="task-info">
+                <text class="task-title">{{task.title}}</text>
+                <view class="task-meta">
+                  <text class="task-time">建议：{{task.suggestedTime}}</text>
+                  <text class="task-duration">{{task.estimatedDuration}}</text>
+                </view>
+                <text class="task-project" wx:if="{{task.projectName}}">项目：{{task.projectName}}</text>
+              </view>
+              <text class="task-type-badge">{{task.type}}</text>
+            </view>
+          </view>
+          <view class="slot-empty" wx:else>
+            <text class="empty-text">暂无任务</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 学习技巧 -->
+    <view class="tips-section">
+      <text class="section-title">学习技巧</text>
+      <view class="tips-list">
+        <view class="tip-item">
+          <text class="tip-text">⏰ 每学习25分钟，休息5分钟（番茄工作法）</text>
+        </view>
+        <view class="tip-item">
+          <text class="tip-text">🎯 先完成高优先级任务，再处理其他任务</text>
+        </view>
+        <view class="tip-item">
+          <text class="tip-text">💪 保持专注，避免多任务处理</text>
+        </view>
+        <view class="tip-item">
+          <text class="tip-text">📝 及时记录学习进度和笔记</text>
+        </view>
+        <view class="tip-item">
+          <text class="tip-text">😴 保证充足睡眠，提高学习效率</text>
+        </view>
+      </view>
+    </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-overlay" wx:if="{{isGenerating}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">AI正在分析任务并生成计划...</text>
+    </view>
+  </view>
+</view>

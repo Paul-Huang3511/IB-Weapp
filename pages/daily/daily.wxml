@@ -1,0 +1,91 @@
+<!--pages/daily/daily.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <!-- 用户信息头部 -->
+  <view class="user-header" wx:if="{{userInfo}}">
+    <view class="user-avatar">
+      <text>{{avatarText}}</text>
+    </view>
+    <view class="user-info">
+      <text class="user-name">{{userInfo.nickname || userInfo.username}}</text>
+      <text class="user-system">{{userInfo.ibSystem}}</text>
+    </view>
+  </view>
+
+  <!-- 日期头部 -->
+  <view class="date-header">
+    <view class="date-info">
+      <text class="date-text">{{currentDateString}}</text>
+      <text class="task-count">今日待办 {{todayTasks.length}} 项</text>
+    </view>
+    <view class="header-actions">
+      <button class="action-btn" bindtap="onGoWeekly">周视图</button>
+      <button class="action-btn primary" bindtap="onAddTask">
+        <icon type="add" size="16" color="#fff"></icon>
+        添加任务
+      </button>
+      <button class="action-btn ai-btn" bindtap="onGoAIPlan">
+        <text>🤖</text>
+        AI计划
+      </button>
+    </view>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view
+      class="filter-tab {{filterType === 'all' ? 'active' : ''}}"
+      data-type="all"
+      bindtap="onFilterChange"
+    >全部</view>
+    <view
+      class="filter-tab {{filterType === 'high' ? 'active' : ''}}"
+      data-type="high"
+      bindtap="onFilterChange"
+    >高优先级</view>
+    <view
+      class="filter-tab {{filterType === 'pending' ? 'active' : ''}}"
+      data-type="pending"
+      bindtap="onFilterChange"
+    >全部待办</view>
+    <view
+      class="filter-tab {{filterType === 'completed' ? 'active' : ''}}"
+      data-type="completed"
+      bindtap="onFilterChange"
+    >已完成</view>
+  </view>
+
+  <!-- 任务列表 -->
+  <scroll-view class="task-list" scroll-y enable-flex>
+    <view wx:if="{{filteredTasks.length === 0}}" class="empty-state">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无任务</text>
+      <text class="empty-hint">点击"添加任务"开始规划你的日程</text>
+    </view>
+
+    <task-card
+      wx:for="{{filteredTasks}}"
+      wx:key="id"
+      task="{{item}}"
+      showDate="{{true}}"
+      bind:tap="onTaskTap"
+      bind:check="onTaskCheck"
+      bind:delete="onTaskDelete"
+    />
+  </scroll-view>
+
+  <!-- 快速入口 -->
+  <view class="quick-access">
+    <view class="quick-item" bindtap="onGoProjects">
+      <text class="quick-icon">📚</text>
+      <text class="quick-label">长期项目</text>
+    </view>
+    <view class="quick-item" bindtap="onGoCAS">
+      <text class="quick-icon">🎯</text>
+      <text class="quick-label">CAS记录</text>
+    </view>
+    <view class="quick-item" bindtap="onGoReminder">
+      <text class="quick-icon">⏰</text>
+      <text class="quick-label">提醒设置</text>
+    </view>
+  </view>
+</view>

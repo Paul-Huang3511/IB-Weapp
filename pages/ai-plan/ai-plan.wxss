@@ -1,0 +1,868 @@
+/* pages/ai-plan/ai-plan.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding-bottom: 40rpx;
+}
+
+.container.dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+/* 头部 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10rpx);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.container.dark .header {
+  background: rgba(30, 30, 30, 0.95);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
+}
+
+.back-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f0f0f0;
+}
+
+.container.dark .back-btn {
+  background: #3a3a3a;
+}
+
+.back-icon {
+  font-size: 40rpx;
+  color: #333;
+}
+
+.container.dark .back-icon {
+  color: #fff;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.container.dark .header-title {
+  color: #fff;
+}
+
+.header-date {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.container.dark .header-date {
+  color: #999;
+}
+
+/* 任务概况 */
+.task-summary {
+  padding: 30rpx;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.container.dark .summary-card {
+  background: #2a2a2a;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #6c5ce7;
+  margin-bottom: 10rpx;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.container.dark .summary-label {
+  color: #999;
+}
+
+.summary-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #e0e0e0;
+}
+
+.container.dark .summary-divider {
+  background: #3a3a3a;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+  font-weight: 600;
+}
+
+.container.dark .empty-text {
+  color: #fff;
+}
+
+.empty-hint {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.container.dark .empty-hint {
+  color: #999;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 20rpx 60rpx;
+  font-size: 32rpx;
+}
+
+/* 日历容器 */
+.calendar-container {
+  padding: 30rpx;
+}
+
+/* 月份导航 */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+  gap: 40rpx;
+}
+
+.nav-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 50%;
+  font-size: 40rpx;
+  color: #333;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.container.dark .nav-btn {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.month-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.container.dark .month-title {
+  color: #fff;
+}
+
+/* 星期标题 */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 24rpx;
+  color: #666;
+  padding: 15rpx 0;
+}
+
+.container.dark .weekday {
+  color: #999;
+}
+
+/* 日历格子 */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10rpx;
+  margin-bottom: 30rpx;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 12rpx;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-height: 100rpx;
+}
+
+.container.dark .calendar-day {
+  background: #2a2a2a;
+}
+
+.calendar-day:active {
+  transform: scale(0.95);
+}
+
+.calendar-day.today {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: white;
+}
+
+.calendar-day.selected {
+  border: 4rpx solid #6c5ce7;
+}
+
+.calendar-day.has-plan {
+  box-shadow: 0 0 10rpx rgba(108, 92, 231, 0.3);
+}
+
+.day-number {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 5rpx;
+}
+
+.task-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5rpx;
+}
+
+.task-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #ff7675;
+}
+
+.task-count {
+  font-size: 18rpx;
+  color: #ff7675;
+}
+
+.calendar-day.today .task-count {
+  color: white;
+}
+
+.plan-badge {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 24rpx;
+  height: 24rpx;
+  background: #00b894;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14rpx;
+  color: white;
+  font-weight: 700;
+}
+
+/* 生成区域 */
+.generate-section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.container.dark .generate-section {
+  background: #2a2a2a;
+}
+
+.generate-info {
+  margin-bottom: 30rpx;
+}
+
+.generate-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.container.dark .generate-title {
+  color: #fff;
+}
+
+.generate-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.container.dark .generate-desc {
+  color: #999;
+}
+
+.btn-generate {
+  width: 100%;
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 25rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.btn-generate[disabled] {
+  opacity: 0.6;
+}
+
+/* 日详情容器 */
+.day-detail-container {
+  padding: 30rpx;
+}
+
+/* 学习规则提示 */
+.study-rule-tip {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  background: linear-gradient(135deg, #667eea20, #764ba220);
+  border-radius: 16rpx;
+  padding: 25rpx 30rpx;
+  margin-bottom: 30rpx;
+  border-left: 6rpx solid #667eea;
+}
+
+.container.dark .study-rule-tip {
+  background: linear-gradient(135deg, #667eea30, #764ba230);
+}
+
+.rule-icon {
+  font-size: 36rpx;
+}
+
+.rule-text {
+  font-size: 28rpx;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.container.dark .rule-text {
+  color: #a29bfe;
+}
+
+/* 空计划状态 */
+.empty-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 150rpx 40rpx;
+  background: white;
+  border-radius: 20rpx;
+}
+
+.container.dark .empty-plan {
+  background: #2a2a2a;
+}
+
+.empty-plan-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-plan-text {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+  font-weight: 600;
+}
+
+.container.dark .empty-plan-text {
+  color: #fff;
+}
+
+.empty-plan-hint {
+  font-size: 28rpx;
+  color: #999;
+  text-align: center;
+}
+
+/* 日头部 */
+.day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.back-btn-small {
+  display: flex;
+  align-items: center;
+}
+
+.back-icon {
+  font-size: 28rpx;
+  color: #6c5ce7;
+}
+
+.day-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  text-align: center;
+}
+
+.container.dark .day-title {
+  color: #fff;
+}
+
+/* 日统计 */
+.day-statistics {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: white;
+  border-radius: 16rpx;
+  padding: 25rpx 15rpx;
+}
+
+.container.dark .stat-item {
+  background: #2a2a2a;
+}
+
+.stat-item.high {
+  border-left: 6rpx solid #ff7675;
+}
+
+.stat-item.medium {
+  border-left: 6rpx solid #fdcb6e;
+}
+
+.stat-item.low {
+  border-left: 6rpx solid #74b9ff;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.container.dark .stat-value {
+  color: #fff;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.container.dark .stat-label {
+  color: #999;
+}
+
+/* 区域标题 */
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-left: 15rpx;
+  border-left: 6rpx solid #6c5ce7;
+}
+
+.container.dark .section-title {
+  color: #fff;
+}
+
+/* 建议区域 */
+.suggestions-section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.container.dark .suggestions-section {
+  background: #2a2a2a;
+}
+
+.suggestion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15rpx;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  background: #f8f9fa;
+}
+
+.container.dark .suggestion-item {
+  background: #3a3a3a;
+}
+
+.suggestion-item.warning {
+  background: #fff3e0;
+}
+
+.container.dark .suggestion-item.warning {
+  background: #4a3a2a;
+}
+
+.suggestion-item.success {
+  background: #e8f5e9;
+}
+
+.container.dark .suggestion-item.success {
+  background: #2a4a2a;
+}
+
+.suggestion-icon {
+  font-size: 32rpx;
+}
+
+.suggestion-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container.dark .suggestion-text {
+  color: #fff;
+}
+
+/* 时间段区域 */
+.time-slots-section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.container.dark .time-slots-section {
+  background: #2a2a2a;
+}
+
+.time-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.time-slot {
+  border: 2rpx solid #e0e0e0;
+  border-radius: 16rpx;
+  padding: 25rpx;
+}
+
+.container.dark .time-slot {
+  border-color: #3a3a3a;
+}
+
+.slot-header {
+  margin-bottom: 20rpx;
+}
+
+.slot-period {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #6c5ce7;
+  margin-bottom: 10rpx;
+}
+
+.slot-focus {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.container.dark .slot-focus {
+  color: #999;
+}
+
+.slot-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.slot-task {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.container.dark .slot-task {
+  background: #3a3a3a;
+}
+
+.task-priority {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.task-priority.high {
+  background: #ff7675;
+}
+
+.task-priority.medium {
+  background: #fdcb6e;
+}
+
+.task-priority.low {
+  background: #74b9ff;
+}
+
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.container.dark .task-title {
+  color: #fff;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  margin-bottom: 5rpx;
+}
+
+.task-time {
+  font-size: 24rpx;
+  color: #6c5ce7;
+}
+
+.task-duration {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.container.dark .task-duration {
+  color: #999;
+}
+
+.task-project {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 5rpx;
+}
+
+.task-type-badge {
+  padding: 6rpx 15rpx;
+  background: #e0e0e0;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.container.dark .task-type-badge {
+  background: #4a4a4a;
+  color: #999;
+}
+
+.slot-empty {
+  text-align: center;
+  padding: 40rpx 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.container.dark .empty-text {
+  color: #666;
+}
+
+/* 学习技巧 */
+.tips-section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+}
+
+.container.dark .tips-section {
+  background: #2a2a2a;
+}
+
+.tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.tip-item {
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.container.dark .tip-item {
+  background: #3a3a3a;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container.dark .tip-text {
+  color: #fff;
+}
+
+/* 加载遮罩 */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30rpx;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 32rpx;
+  color: white;
+}
+
+/* 日详情操作按钮 */
+.day-actions {
+  display: flex;
+  gap: 15rpx;
+}
+
+.btn-add-day-task,
+.btn-edit-day {
+  padding: 12rpx 25rpx;
+  font-size: 26rpx;
+  border-radius: 40rpx;
+  border: none;
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: white;
+}
+
+.container.dark .btn-add-day-task,
+.container.dark .btn-edit-day {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.btn-edit-day {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+}
+
+.container.dark .btn-edit-day {
+  background: linear-gradient(135deg, #00cec9, #00b894);
+}

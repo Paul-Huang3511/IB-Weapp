@@ -1,0 +1,76 @@
+<!--pages/register/register.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <view class="register-card">
+    <view class="logo-section">
+      <text class="logo-icon">📝</text>
+      <text class="app-title">创建账号</text>
+      <text class="app-subtitle">加入IB日程管理，开启高效学习之旅</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-item">
+        <text class="label">用户名 *</text>
+        <input
+          class="input"
+          value="{{username}}"
+          placeholder="请输入用户名"
+          bindinput="onUsernameInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">密码 *</text>
+        <input
+          class="input"
+          value="{{password}}"
+          placeholder="请输入密码（至少6位）"
+          password="{{true}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">确认密码 *</text>
+        <input
+          class="input"
+          value="{{confirmPassword}}"
+          placeholder="请再次输入密码"
+          password="{{true}}"
+          bindinput="onConfirmPasswordInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">昵称</text>
+        <input
+          class="input"
+          value="{{nickname}}"
+          placeholder="请输入昵称"
+          bindinput="onNicknameInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">IB课程体系</text>
+        <picker
+          mode="selector"
+          range="{{ibSystems}}"
+          value="{{ibSystemIndex}}"
+          bindchange="onIBSystemChange"
+        >
+          <view class="picker">
+            {{ibSystems[ibSystemIndex]}}
+            <icon type="waiting" size="14" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <button class="register-btn" bindtap="onRegister">注册</button>
+
+    <view class="login-hint">
+      <text>已有账号？</text>
+      <text class="login-link" bindtap="onGoLogin">立即登录</text>
+    </view>
+  </view>
+</view>

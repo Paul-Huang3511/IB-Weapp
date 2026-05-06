@@ -1,0 +1,112 @@
+<!--pages/cas-edit/cas-edit.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <view class="header">
+    <text class="title">{{activityId ? '编辑活动' : '添加 CAS 活动'}}</text>
+  </view>
+
+  <form bindsubmit="onSubmit">
+    <!-- 活动标题 -->
+    <view class="form-group">
+      <text class="label">活动名称 *</text>
+      <input
+        class="input"
+        type="text"
+        name="title"
+        value="{{formData.title}}"
+        placeholder="请输入活动名称"
+        bindinput="onInputChange"
+        data-field="title"
+      />
+    </view>
+
+    <!-- 活动类型 -->
+    <view class="form-group">
+      <text class="label">活动类型 *</text>
+      <picker
+        range="{{typeOptions}}"
+        range-key="label"
+        value="{{typeIndex}}"
+        bindchange="onTypeChange"
+      >
+        <view class="picker-value">
+          {{typeOptions[typeIndex].label}}
+          <icon type="waiting" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 活动日期 -->
+    <view class="form-group">
+      <text class="label">活动日期 *</text>
+      <picker mode="date" value="{{formData.date}}" bindchange="onDateChange">
+        <view class="picker-value">
+          {{formData.date || '请选择日期'}}
+          <icon type="waiting" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 活动时长 -->
+    <view class="form-group">
+      <text class="label">活动时长(小时) *</text>
+      <input
+        class="input"
+        type="digit"
+        name="duration"
+        value="{{formData.duration}}"
+        placeholder="请输入活动时长"
+        bindinput="onInputChange"
+        data-field="duration"
+      />
+    </view>
+
+    <!-- 活动描述 -->
+    <view class="form-group">
+      <text class="label">活动描述</text>
+      <textarea
+        class="textarea"
+        name="description"
+        value="{{formData.description}}"
+        placeholder="请描述活动内容、目标等"
+        bindinput="onInputChange"
+        data-field="description"
+        maxlength="500"
+      ></textarea>
+      <text class="char-count">{{formData.description.length}}/500</text>
+    </view>
+
+    <!-- 学习成果 -->
+    <view class="form-group">
+      <text class="label">学习成果/收获</text>
+      <textarea
+        class="textarea"
+        name="learning"
+        value="{{formData.learning}}"
+        placeholder="请描述通过活动获得的学习成果"
+        bindinput="onInputChange"
+        data-field="learning"
+        maxlength="500"
+      ></textarea>
+      <text class="char-count">{{formData.learning.length}}/500</text>
+    </view>
+
+    <!-- 完成状态 -->
+    <view class="form-group">
+      <text class="label">活动状态</text>
+      <view class="switch-row">
+        <text class="switch-label">已完成</text>
+        <switch
+          checked="{{formData.completed}}"
+          bindchange="onCompletedChange"
+          color="#667eea"
+        />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="form-actions">
+      <button class="btn cancel" bindtap="onCancel">取消</button>
+      <button class="btn submit" formType="submit">保存</button>
+    </view>
+  </form>
+</view>

@@ -1,0 +1,58 @@
+<!--pages/cas-detail/cas-detail.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <view class="header">
+    <view class="back-btn" bindtap="onBack">
+      <text>←</text>
+    </view>
+    <text class="title">活动详情</text>
+    <view class="action-btn" bindtap="onEdit">
+      <text>编辑</text>
+    </view>
+  </view>
+
+  <view class="content" wx:if="{{activity}}">
+    <view class="activity-header">
+      <view class="activity-type-badge {{activity.type}}">{{getTypeLabel(activity.type)}}</view>
+      <view class="activity-status {{activity.completed ? 'completed' : 'pending'}}">
+        {{activity.completed ? '已完成' : '进行中'}}
+      </view>
+    </view>
+
+    <view class="activity-title">{{activity.title}}</view>
+
+    <view class="info-row">
+      <text class="info-label">📅 活动日期</text>
+      <text class="info-value">{{activity.date}}</text>
+    </view>
+
+    <view class="info-row">
+      <text class="info-label">⏱️ 活动时长</text>
+      <text class="info-value">{{activity.duration}} 小时</text>
+    </view>
+
+    <view class="section" wx:if="{{activity.description}}">
+      <text class="section-title">活动描述</text>
+      <text class="section-content">{{activity.description}}</text>
+    </view>
+
+    <view class="section" wx:if="{{activity.learning}}">
+      <text class="section-title">学习成果/收获</text>
+      <text class="section-content">{{activity.learning}}</text>
+    </view>
+
+    <view class="info-row">
+      <text class="info-label">创建时间</text>
+      <text class="info-value small">{{formatDate(activity.createdAt)}}</text>
+    </view>
+
+    <view class="info-row" wx:if="{{activity.updatedAt !== activity.createdAt}}">
+      <text class="info-label">更新时间</text>
+      <text class="info-value small">{{formatDate(activity.updatedAt)}}</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">😕</text>
+    <text class="empty-text">活动不存在</text>
+  </view>
+</view>

@@ -1,0 +1,116 @@
+/* pages/settings/settings.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 20rpx 0 60rpx 0;
+  transition: background 0.3s ease;
+}
+
+.container.dark {
+  background: #121212;
+}
+
+.section {
+  margin-bottom: 20rpx;
+  background: #fff;
+  transition: background 0.3s ease;
+}
+
+.container.dark .section {
+  background: #1e1e1e;
+}
+
+.section-title {
+  padding: 20rpx 30rpx;
+  font-size: 24rpx;
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+.container.dark .section-title {
+  color: #888;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+  min-height: 100rpx;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.container.dark .setting-item {
+  border-top-color: #333;
+}
+
+.setting-item:first-child {
+  border-top: none;
+}
+
+.setting-item.danger {
+  background: #fff5f5;
+}
+
+.container.dark .setting-item.danger {
+  background: #2d1b1b;
+}
+
+.setting-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.setting-label {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.container.dark .setting-label {
+  color: #f5f5f5;
+}
+
+.setting-item.danger .setting-label {
+  color: #e74c3c;
+}
+
+.setting-desc {
+  font-size: 24rpx;
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+.container.dark .setting-desc {
+  color: #aaa;
+}
+
+.picker-value {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 28rpx;
+  color: #667eea;
+  transition: color 0.3s ease;
+}
+
+.container.dark .picker-value {
+  color: #7c8ae6;
+}
+
+.tip {
+  padding: 30rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.container.dark .tip {
+  color: #888;
+}

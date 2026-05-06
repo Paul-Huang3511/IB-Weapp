@@ -1,0 +1,18 @@
+{
+  "usingComponents": {
+    "task-card": "/components/task-card/task-card"
+  },
+  "navigationBarTitleText": "周视图",
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/daily/daily",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/weekly/weekly",
+        "text": "本周"
+      }
+    ]
+  }
+}

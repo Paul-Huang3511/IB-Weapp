@@ -1,0 +1,193 @@
+<!--pages/task-edit/task-edit.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <scroll-view class="form-content" scroll-y>
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <view class="form-item">
+        <text class="label required">任务标题</text>
+        <input 
+          class="input" 
+          value="{{title}}" 
+          placeholder="输入任务标题"
+          bindinput="onTitleInput"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="label">任务描述</text>
+        <textarea 
+          class="textarea" 
+          value="{{description}}" 
+          placeholder="输入任务详细描述"
+          bindinput="onDescriptionInput"
+          maxlength="500"
+        ></textarea>
+      </view>
+    </view>
+
+    <!-- 时间设置 -->
+    <view class="form-section">
+      <view class="section-title">时间设置</view>
+      
+      <view class="form-item">
+        <text class="label required">截止日期</text>
+        <picker mode="date" value="{{dueDate}}" bindchange="onDateChange">
+          <view class="picker-value">
+            {{dueDate || '选择日期'}}
+            <icon type="waiting" size="14" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">截止时间</text>
+        <picker mode="time" value="{{dueTime}}" bindchange="onTimeChange">
+          <view class="picker-value">
+            {{dueTime}}
+            <icon type="waiting" size="14" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">提醒设置</text>
+        <picker 
+          range="{{remindOptions}}" 
+          range-key="label"
+          value="{{remindIndex}}" 
+          bindchange="onRemindChange"
+        >
+          <view class="picker-value">
+            {{remindOptions[remindIndex].label}}
+            <icon type="waiting" size="14" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 分类设置 -->
+    <view class="form-section">
+      <view class="section-title">分类设置</view>
+      
+      <view class="form-item">
+        <text class="label">所属科目</text>
+        <view class="picker-value" bindtap="onSubjectChange">
+          {{subject || '选择科目'}}
+          <icon type="waiting" size="14" color="#999"></icon>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <text class="label required">任务类型</text>
+        <picker 
+          range="{{types}}" 
+          range-key="label"
+          value="{{typeIndex}}" 
+          bindchange="onTypeChange"
+        >
+          <view class="picker-value">
+            {{types[typeIndex].label}}
+            <icon type="waiting" size="14" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="label required">优先级</text>
+        <picker 
+          range="{{priorities}}" 
+          range-key="label"
+          value="{{priorityIndex}}" 
+          bindchange="onPriorityChange"
+        >
+          <view class="picker-value">
+            {{priorities[priorityIndex].label}}
+            <icon type="waiting" size="14" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 子任务 -->
+    <view class="form-section">
+      <view class="section-header">
+        <view class="section-title">子任务</view>
+        <view class="add-subtask-btn" bindtap="onAddSubtask">
+          <icon type="add" size="14" color="#667eea"></icon>
+          <text>添加</text>
+        </view>
+      </view>
+      
+      <view wx:if="{{subtasks.length === 0}}" class="empty-hint">
+        暂无子任务
+      </view>
+      
+      <view class="subtask-list">
+        <view 
+          wx:for="{{subtasks}}" 
+          wx:key="id" 
+          class="subtask-item {{item.completed ? 'completed' : ''}}"
+        >
+          <view class="subtask-check" bindtap="onSubtaskTap" data-index="{{index}}">
+            <icon wx:if="{{item.completed}}" type="success_no_circle" size="16" color="#07c160"></icon>
+            <view wx:else class="checkbox-empty"></view>
+          </view>
+          <text class="subtask-text">{{item.title}}</text>
+          <view class="subtask-delete" bindtap="onDeleteSubtask" data-index="{{index}}">
+            <icon type="clear" size="16" color="#e74c3c"></icon>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 科目选择弹窗 -->
+  <view wx:if="{{showSubjectPicker}}" class="subject-picker-modal">
+    <view class="picker-content picker-large">
+      <view class="picker-header">
+        <text>选择科目</text>
+        <view class="close-btn" bindtap="onCloseSubjectPicker">
+          <icon type="clear" size="20" color="#999"></icon>
+        </view>
+      </view>
+
+      <!-- 分类标签 -->
+      <view class="category-tabs">
+        <view
+          wx:for="{{subjectCategories}}"
+          wx:key="name"
+          class="category-tab {{selectedCategoryIndex === index ? 'active' : ''}}"
+          data-index="{{index}}"
+          bindtap="onCategoryChange"
+        >
+          {{item.name}}
+        </view>
+      </view>
+
+      <!-- 科目列表 -->
+      <view class="subject-list">
+        <view
+          wx:for="{{subjectCategories[selectedCategoryIndex].subjects}}"
+          wx:for-item="subjectItem"
+          wx:key="*this"
+          class="subject-item {{subject === subjectItem ? 'active' : ''}}"
+          data-subject="{{subjectItem}}"
+          bindtap="onSubjectTap"
+        >
+          <view class="subject-name">{{subjectItem}}</view>
+          <view wx:if="{{subject === subjectItem}}" class="check-icon">
+            <icon type="success_no_circle" size="18" color="#667eea"></icon>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-actions">
+    <button wx:if="{{taskId}}" class="btn btn-danger" bindtap="onDelete">删除</button>
+    <button class="btn btn-primary" bindtap="onSave">保存</button>
+  </view>
+</view>

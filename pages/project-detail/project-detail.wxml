@@ -1,0 +1,99 @@
+<!--pages/project-detail/project-detail.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}" wx:if="{{project}}">
+  <!-- 项目头部 -->
+  <view class="project-header type-{{project.type}}">
+    <view class="project-type">{{typeLabels[project.type]}}</view>
+    <text class="project-title">{{project.title}}</text>
+    
+    <view class="project-meta">
+      <view wx:if="{{project.subject}}" class="meta-item">
+        <icon type="waiting" size="14" color="#fff"></icon>
+        <text>{{project.subject}}</text>
+      </view>
+      <view wx:if="{{project.casType}}" class="meta-item">
+        <icon type="waiting" size="14" color="#fff"></icon>
+        <text>{{casTypeLabels[project.casType]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 进度概览 -->
+  <view class="progress-section">
+    <view class="progress-info">
+      <text class="progress-label">项目进度</text>
+      <text class="progress-value">{{getProgress()}}%</text>
+    </view>
+    <progress 
+      percent="{{getProgress()}}" 
+      stroke-width="10" 
+      activeColor="#07c160" 
+      backgroundColor="#e0e0e0"
+      borderRadius="10"
+    />
+  </view>
+
+  <!-- 项目描述 -->
+  <view wx:if="{{project.description}}" class="description-section">
+    <view class="section-title">项目描述</view>
+    <text class="description-text">{{project.description}}</text>
+  </view>
+
+  <!-- CAS信息 -->
+  <view wx:if="{{project.type === 'cas'}}" class="cas-section">
+    <view class="section-title">CAS统计</view>
+    <view class="cas-stats">
+      <view class="cas-stat-item">
+        <text class="cas-stat-icon">⏰</text>
+        <view class="cas-stat-info">
+          <text class="cas-stat-label">累计时长</text>
+          <text class="cas-stat-value">{{project.totalHours || 0}} 小时</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 里程碑 -->
+  <view class="milestones-section">
+    <view class="section-title">里程碑</view>
+    
+    <view wx:if="{{project.milestones.length === 0}}" class="empty-milestones">
+      <text>暂无里程碑</text>
+    </view>
+    
+    <view class="milestone-list">
+      <view 
+        wx:for="{{project.milestones}}" 
+        wx:key="id" 
+        class="milestone-item {{item.completed ? 'completed' : ''}}"
+        bindtap="onMilestoneTap"
+        data-index="{{index}}"
+      >
+        <view class="milestone-check">
+          <icon wx:if="{{item.completed}}" type="success_no_circle" size="20" color="#07c160"></icon>
+          <view wx:else class="checkbox-empty"></view>
+        </view>
+        <view class="milestone-content">
+          <text class="milestone-title">{{item.title}}</text>
+          <view class="milestone-date-row">
+            <icon type="waiting" size="12" color="#999"></icon>
+            <text class="milestone-date">{{item.dueDate}}</text>
+          </view>
+        </view>
+        <view wx:if="{{item.completed}}" class="milestone-status">
+          <icon type="success" size="16" color="#07c160"></icon>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 创建时间 -->
+  <view class="create-time">
+    <text>创建于 {{project.createdAt ? project.createdAt.split('T')[0] : '未知'}}</text>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="footer-actions">
+    <button class="btn btn-danger" bindtap="onDelete">删除项目</button>
+    <button class="btn btn-primary" bindtap="onEdit">编辑项目</button>
+  </view>
+</view>

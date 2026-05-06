@@ -1,0 +1,38 @@
+<view class="page {{darkMode ? 'dark' : ''}}">
+  <view class="header">
+    <view class="user-info-small" wx:if="{{userInfo}}">
+      <text class="user-name-small">{{userInfo.nickname || userInfo.username}}</text>
+    </view>
+    <view class="title-section">
+      <text class="title">长期项目</text>
+      <text class="subtitle">IA · EE · CAS · 其他</text>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="onTabChange" data-tab="all">全部</view>
+    <view class="tab {{activeTab === 'ia' ? 'active' : ''}}" bindtap="onTabChange" data-tab="ia">IA</view>
+    <view class="tab {{activeTab === 'ee' ? 'active' : ''}}" bindtap="onTabChange" data-tab="ee">EE</view>
+    <view class="tab {{activeTab === 'cas' ? 'active' : ''}}" bindtap="onTabChange" data-tab="cas">CAS</view>
+  </view>
+
+  <scroll-view class="project-list" scroll-y wx:if="{{filteredProjects.length > 0}}">
+    <project-card
+      wx:for="{{filteredProjects}}"
+      wx:key="id"
+      project="{{item}}"
+      bind:tap="onProjectTap"
+      bind:delete="onProjectDelete"
+    ></project-card>
+  </scroll-view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">还没有创建{{activeTab === 'all' ? '' : activeTab.toUpperCase()}}项目</text>
+    <text class="empty-hint">点击下方按钮开始创建</text>
+  </view>
+
+  <view class="fab" bindtap="onAddProject">
+    <text>+</text>
+  </view>
+</view>

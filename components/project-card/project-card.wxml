@@ -1,0 +1,38 @@
+<!--components/project-card/project-card.wxml-->
+<view class="project-card" bindtap="onProjectTap">
+  <view class="project-header">
+    <view class="project-title-row">
+      <view class="project-type-badge type-{{project.type}}">{{typeLabels[project.type]}}</view>
+      <text class="project-title">{{project.title}}</text>
+    </view>
+    <view class="delete-btn" catchtap="onDeleteTap">
+      <icon type="clear" size="18" color="#e74c3c"></icon>
+    </view>
+  </view>
+  
+  <view wx:if="{{project.description}}" class="project-description">{{project.description}}</view>
+  
+  <view wx:if="{{project.subject}}" class="project-subject">{{project.subject}}</view>
+  
+  <view class="project-progress">
+    <progress percent="{{progress}}" stroke-width="6" activeColor="#07c160" backgroundColor="#e0e0e0" />
+    <text class="progress-text">{{progress}}%</text>
+  </view>
+  
+  <view class="project-milestones">
+    <view class="milestone-title">里程碑</view>
+    <view wx:for="{{project.milestones}}" wx:key="id" class="milestone-item {{item.completed ? 'completed' : ''}}">
+      <icon wx:if="{{item.completed}}" type="success_no_circle" size="14" color="#07c160"></icon>
+      <view wx:else class="milestone-dot"></view>
+      <text class="milestone-text">{{item.title}}</text>
+      <text class="milestone-date">{{item.dueDate}}</text>
+    </view>
+  </view>
+  
+  <view wx:if="{{project.type === 'cas'}}" class="cas-info">
+    <view class="cas-stat">
+      <text class="cas-stat-label">总时长：</text>
+      <text class="cas-stat-value">{{project.totalHours || 0}} 小时</text>
+    </view>
+  </view>
+</view>

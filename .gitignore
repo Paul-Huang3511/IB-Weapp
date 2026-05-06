@@ -1,0 +1,16 @@
+# 忽略微信开发者工具的缓存和编译文件
+/.git/
+/node_modules/
+/miniprogram_npm/
+/cloudfunctions/node_modules/
+*.log
+.DS_Store
+
+# 忽略微信开发者工具配置（包含用户个人信息）
+project.private.config.json
+app-no-icon.json
+
+# 忽略编译输出
+*.wxss.js
+*.wxml.js
+*.json.js

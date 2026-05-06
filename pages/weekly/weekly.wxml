@@ -1,0 +1,83 @@
+<!--pages/weekly/weekly.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <!-- 周历头部 -->
+  <view class="week-header">
+    <view class="week-nav" bindtap="onPrevWeek">
+      <icon type="waiting" size="18" color="#666"></icon>
+    </view>
+    
+    <view class="week-days">
+      <view 
+        wx:for="{{weekDays}}" 
+        wx:key="date"
+        class="day-item {{item.isSelected ? 'selected' : ''}} {{item.isToday ? 'today' : ''}}"
+        data-date="{{item.date}}"
+        bindtap="onDaySelect"
+      >
+        <text class="day-name">{{item.dayName}}</text>
+        <text class="day-num">{{item.dayNum}}</text>
+        <view wx:if="{{weekStats[item.date] && weekStats[item.date].total > 0}}" class="day-badge">
+          {{weekStats[item.date].total}}
+        </view>
+        <view wx:if="{{weekStats[item.date] && weekStats[item.date].high > 0}}" class="day-high-badge"></view>
+      </view>
+    </view>
+    
+    <view class="week-nav" bindtap="onNextWeek">
+      <icon type="waiting" size="18" color="#666" style="transform: rotate(180deg)"></icon>
+    </view>
+  </view>
+
+  <!-- 本周任务列表 -->
+  <scroll-view class="task-list" scroll-y enable-flex>
+    <view wx:if="{{hasNoTasks}}" class="empty-state">
+      <text class="empty-icon">📅</text>
+      <text class="empty-text">本周无任务</text>
+      <text class="empty-hint">点击"添加任务"为本周安排日程</text>
+    </view>
+
+    <!-- 显示本周所有任务，按日期排序 -->
+    <task-card
+      wx:for="{{weekTasks}}"
+      wx:key="id"
+      task="{{item}}"
+      showDate="{{true}}"
+      bind:tap="onTaskTap"
+      bind:check="onTaskCheck"
+      bind:delete="onTaskDelete"
+    />
+  </scroll-view>
+
+  <!-- 浮动添加按钮 -->
+  <view class="add-task-fab" bindtap="onAddTask">
+    <icon type="add" size="24" color="#fff"></icon>
+  </view>
+
+  <!-- 本周概览 -->
+  <view class="week-summary">
+    <view class="summary-title">本周概览</view>
+    <view class="summary-content">
+      <view class="summary-item">
+        <text class="summary-icon">📋</text>
+        <view class="summary-info">
+          <text class="summary-label">总任务数</text>
+          <text class="summary-value">{{weekTotalTasks}}</text>
+        </view>
+      </view>
+      <view class="summary-item">
+        <text class="summary-icon">🔥</text>
+        <view class="summary-info">
+          <text class="summary-label">高优先级</text>
+          <text class="summary-value">{{weekHighPriorityTasks}}</text>
+        </view>
+      </view>
+      <view class="summary-item">
+        <text class="summary-icon">📅</text>
+        <view class="summary-info">
+          <text class="summary-label"> busiest天</text>
+          <text class="summary-value">{{busiestDayName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

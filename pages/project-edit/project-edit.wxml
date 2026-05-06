@@ -1,0 +1,190 @@
+<!--pages/project-edit/project-edit.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <scroll-view class="form-content" scroll-y>
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <view class="form-item">
+        <text class="label required">项目标题</text>
+        <input 
+          class="input" 
+          value="{{title}}" 
+          placeholder="输入项目标题"
+          bindinput="onTitleInput"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="label">项目描述</text>
+        <textarea 
+          class="textarea" 
+          value="{{description}}" 
+          placeholder="输入项目详细描述"
+          bindinput="onDescriptionInput"
+          maxlength="500"
+        ></textarea>
+      </view>
+    </view>
+
+    <!-- 项目类型 -->
+    <view class="form-section">
+      <view class="section-title">项目类型</view>
+      
+      <view class="form-item">
+        <text class="label required">类型</text>
+        <picker 
+          range="{{types}}" 
+          range-key="label"
+          value="{{typeIndex}}" 
+          bindchange="onTypeChange"
+        >
+          <view class="picker-value">
+            {{types[typeIndex].label}}
+            <icon type="waiting" size="14" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+      
+      <view wx:if="{{type !== 'cas'}}" class="form-item">
+        <text class="label">所属科目</text>
+        <view class="picker-value" bindtap="onSubjectChange">
+          {{subject || '选择科目'}}
+          <icon type="waiting" size="14" color="#999"></icon>
+        </view>
+      </view>
+      
+      <view wx:if="{{type === 'cas'}}" class="form-item">
+        <text class="label">CAS类型</text>
+        <picker 
+          range="{{casTypes}}" 
+          range-key="label"
+          value="{{casTypeIndex}}" 
+          bindchange="onCasTypeChange"
+        >
+          <view class="picker-value">
+            {{casTypes[casTypeIndex].label}}
+            <icon type="waiting" size="14" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- CAS设置 -->
+    <view wx:if="{{type === 'cas'}}" class="form-section">
+      <view class="section-title">CAS设置</view>
+      
+      <view class="form-item">
+        <text class="label">累计时长（小时）</text>
+        <input 
+          class="input" 
+          type="number" 
+          value="{{totalHours}}" 
+          placeholder="输入累计时长"
+          bindinput="onHoursInput"
+        />
+      </view>
+    </view>
+
+    <!-- 里程碑 -->
+    <view class="form-section">
+      <view class="section-header">
+        <view class="section-title">里程碑</view>
+        <view class="add-milestone-btn" bindtap="onAddMilestone">
+          <icon type="add" size="14" color="#667eea"></icon>
+          <text>添加</text>
+        </view>
+      </view>
+      
+      <view wx:if="{{milestones.length === 0}}" class="empty-hint">
+        暂无里程碑，点击上方按钮添加
+      </view>
+      
+      <view class="milestone-list">
+        <view 
+          wx:for="{{milestones}}" 
+          wx:key="id" 
+          class="milestone-item {{item.completed ? 'completed' : ''}}"
+        >
+          <view class="milestone-check" bindtap="onMilestoneTap" data-index="{{index}}">
+            <icon wx:if="{{item.completed}}" type="success_no_circle" size="16" color="#07c160"></icon>
+            <view wx:else class="checkbox-empty"></view>
+          </view>
+          <view class="milestone-content">
+            <text class="milestone-title">{{item.title}}</text>
+            <text class="milestone-date">{{item.dueDate}}</text>
+          </view>
+          <view class="milestone-delete" bindtap="onDeleteMilestone" data-index="{{index}}">
+            <icon type="clear" size="16" color="#e74c3c"></icon>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 日期选择器弹窗 -->
+  <view wx:if="{{showDatePicker}}" class="date-picker-modal">
+    <view class="picker-content">
+      <view class="picker-header">
+        <text>选择截止日期</text>
+      </view>
+      <picker
+        mode="date"
+        value="{{selectedDate}}"
+        start="{{selectedDate}}"
+        bindchange="onDateChange"
+        bindcancel="onDateCancel"
+      >
+        <view class="picker-btn">确认选择</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 科目选择弹窗 -->
+  <view wx:if="{{showSubjectPicker}}" class="subject-picker-modal">
+    <view class="picker-content picker-large">
+      <view class="picker-header">
+        <text>选择科目</text>
+        <view class="close-btn" bindtap="onCloseSubjectPicker">
+          <icon type="clear" size="20" color="#999"></icon>
+        </view>
+      </view>
+
+      <!-- 分类标签 -->
+      <view class="category-tabs">
+        <view
+          wx:for="{{subjectCategories}}"
+          wx:key="name"
+          class="category-tab {{selectedCategoryIndex === index ? 'active' : ''}}"
+          data-index="{{index}}"
+          bindtap="onCategoryChange"
+        >
+          {{item.name}}
+        </view>
+      </view>
+
+      <!-- 科目列表 -->
+      <view class="subject-list">
+        <view
+          wx:for="{{subjectCategories[selectedCategoryIndex].subjects}}"
+          wx:for-item="subjectItem"
+          wx:key="*this"
+          class="subject-item {{subject === subjectItem ? 'active' : ''}}"
+          data-subject="{{subjectItem}}"
+          bindtap="onSubjectTap"
+        >
+          <view class="subject-name">{{subjectItem}}</view>
+          <view wx:if="{{subject === subjectItem}}" class="check-icon">
+            <icon type="success_no_circle" size="18" color="#667eea"></icon>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-actions">
+    <button wx:if="{{projectId}}" class="btn btn-danger" bindtap="onDelete">删除</button>
+    <button class="btn btn-primary" bindtap="onSave">保存</button>
+  </view>
+</view>

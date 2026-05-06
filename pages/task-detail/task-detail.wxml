@@ -1,0 +1,78 @@
+<!--pages/task-detail/task-detail.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}" wx:if="{{task}}">
+  <!-- 状态栏 -->
+  <view class="status-header {{task.completed ? 'completed' : ''}}">
+    <view class="status-icon">
+      <icon type="{{task.completed ? 'success' : 'waiting'}}" size="40" color="{{task.completed ? '#07c160' : '#667eea'}}"></icon>
+    </view>
+    <view class="status-info">
+      <text class="status-text">{{task.completed ? '已完成' : '进行中'}}</text>
+      <text class="status-date">{{task.dueDate}} {{task.dueTime}}</text>
+    </view>
+  </view>
+
+  <!-- 任务信息 -->
+  <view class="task-info">
+    <view class="task-title">{{task.title}}</view>
+    
+    <view class="task-badges">
+      <view class="badge priority-{{task.priority}}">{{priorityLabels[task.priority]}}优先级</view>
+      <view class="badge type-badge">{{typeLabels[task.type]}}</view>
+      <view wx:if="{{task.subject}}" class="badge subject-badge">{{task.subject}}</view>
+    </view>
+
+    <view wx:if="{{task.description}}" class="task-description">
+      <text class="description-label">描述</text>
+      <text class="description-text">{{task.description}}</text>
+    </view>
+
+    <view wx:if="{{task.remind}}" class="task-remind">
+      <icon type="info" size="14" color="#666"></icon>
+      <text>提前 {{task.remind}} 天提醒</text>
+    </view>
+  </view>
+
+  <!-- 子任务 -->
+  <view wx:if="{{task.subtasks && task.subtasks.length > 0}}" class="subtask-section">
+    <view class="section-title">子任务进度</view>
+    
+    <view class="progress-bar">
+      <progress 
+        percent="{{task.completedSubtasks / task.subtasks.length * 100}}" 
+        stroke-width="8" 
+        activeColor="#07c160" 
+        backgroundColor="#e0e0e0"
+      />
+      <text class="progress-text">{{task.completedSubtasks}}/{{task.subtasks.length}}</text>
+    </view>
+
+    <view class="subtask-list">
+      <view 
+        wx:for="{{task.subtasks}}" 
+        wx:key="id" 
+        class="subtask-item {{item.completed ? 'completed' : ''}}"
+        bindtap="onSubtaskTap"
+        data-index="{{index}}"
+      >
+        <view class="subtask-check">
+          <icon wx:if="{{item.completed}}" type="success_no_circle" size="18" color="#07c160"></icon>
+          <view wx:else class="checkbox-empty"></view>
+        </view>
+        <text class="subtask-text">{{item.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 创建信息 -->
+  <view class="create-info">
+    <text>创建时间：{{task.createdAt ? task.createdAt.split('T')[0] : '未知'}}</text>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="footer-actions">
+    <button class="btn btn-outline" bindtap="onToggleComplete">
+      {{task.completed ? '标记为未完成' : '标记为完成'}}
+    </button>
+    <button class="btn btn-primary" bindtap="onEdit">编辑</button>
+  </view>
+</view>

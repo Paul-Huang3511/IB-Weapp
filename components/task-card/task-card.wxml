@@ -1,0 +1,38 @@
+<!--components/task-card/task-card.wxml-->
+<view class="task-card {{task.completed ? 'completed' : ''}}" bindtap="onTaskTap">
+  <view class="task-checkbox" catchtap="onCheckTap">
+    <icon wx:if="{{task.completed}}" type="success_no_circle" size="16" color="#07c160"></icon>
+    <view wx:else class="checkbox-empty"></view>
+  </view>
+  
+  <view class="task-content">
+    <view class="task-header">
+      <text class="task-title">{{task.title}}</text>
+      <view class="task-badges">
+        <view class="badge priority-{{task.priority}}">{{priorityLabels[task.priority]}}</view>
+        <view class="badge type-badge">{{typeLabels[task.type]}}</view>
+      </view>
+    </view>
+    
+    <view wx:if="{{task.description}}" class="task-description">{{task.description}}</view>
+    
+    <view class="task-footer">
+      <view wx:if="{{task.subject}}" class="task-subject">
+        <text>{{task.subject}}</text>
+      </view>
+      <view wx:if="{{showDate && task.dueDate}}" class="task-date {{dateStatus}}">
+        <text>{{task.dueDate}}</text>
+      </view>
+      <view wx:if="{{task.subtasks && task.subtasks.length > 0}}" class="task-progress">
+        <progress percent="{{task.completedSubtasks / task.subtasks.length * 100}}" stroke-width="4" activeColor="#07c160" />
+        <text>{{task.completedSubtasks || 0}}/{{task.subtasks.length}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="task-actions">
+    <view class="action-btn delete-btn" catchtap="onDeleteTap">
+      <icon type="clear" size="16" color="#e74c3c"></icon>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,200 @@
+/**app.wxss**/
+page {
+  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 深色模式 - 全局（通过 container.dark 触发） */
+.container.dark,
+.page.dark {
+  background-color: #121212 !important;
+  color: #f5f5f5 !important;
+  min-height: 100vh;
+}
+
+/* 通用深色模式样式 */
+.container.dark .form-section,
+.container.dark .section,
+.container.dark .card,
+.container.dark .list-item,
+.page.dark .form-section,
+.page.dark .section,
+.page.dark .card,
+.page.dark .list-item {
+  background-color: #1e1e1e !important;
+}
+
+.container.dark text,
+.container.dark .text,
+.page.dark text,
+.page.dark .text {
+  color: #f5f5f5 !important;
+}
+
+.container.dark .sub-text,
+.container.dark .secondary-text,
+.container.dark .desc,
+.container.dark .hint,
+.page.dark .sub-text,
+.page.dark .secondary-text,
+.page.dark .desc,
+.page.dark .hint,
+.container.dark .setting-desc,
+.page.dark .setting-desc {
+  color: #aaa !important;
+}
+
+.container.dark input,
+.container.dark textarea,
+.page.dark input,
+.page.dark textarea {
+  background-color: #2a2a2a !important;
+  color: #f5f5f5 !important;
+}
+
+.container.dark button,
+.page.dark button {
+  color: #f5f5f5 !important;
+}
+
+.container.dark .picker-value,
+.page.dark .picker-value {
+  color: #7c8ae6 !important;
+}
+
+/* 深色模式下的其他元素 */
+.container.dark .section-title,
+.page.dark .section-title {
+  color: #888 !important;
+}
+
+.container.dark .setting-label,
+.page.dark .setting-label {
+  color: #f5f5f5 !important;
+}
+
+.container.dark .tip,
+.page.dark .tip {
+  color: #888 !important;
+}
+
+.container.dark .action-btn,
+.page.dark .action-btn {
+  background: #333 !important;
+  color: #e0e0e0 !important;
+}
+
+.container.dark .badge,
+.page.dark .badge {
+  background: #333 !important;
+  color: #e0e0e0 !important;
+}
+
+.container.dark .btn-primary,
+.page.dark .btn-primary {
+  background: #667eea !important;
+  color: #fff !important;
+}
+
+.container.dark .btn-danger,
+.page.dark .btn-danger {
+  background: #e74c3c !important;
+  color: #fff !important;
+}
+
+.container.dark .test-section,
+.page.dark .test-section {
+  background: #1e1e1e !important;
+}
+
+.container.dark .test-btn,
+.page.dark .test-btn {
+  background: #333 !important;
+  color: #f5f5f5 !important;
+}
+
+/* 通用样式 */
+.container {
+  min-height: 100vh;
+}
+
+/* 状态栏占位 */
+.status-bar-placeholder {
+  width: 100%;
+  height: env(safe-area-inset-top);
+  background: transparent;
+}
+
+/* 安全区域底部 */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 文本截断 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 多行文本截断 */
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 渐变背景 */
+.gradient-purple {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-blue {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.gradient-red {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* 卡片阴影 */
+.card-shadow {
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 深色模式卡片阴影 */
+.container.dark .card-shadow {
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 动画 */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

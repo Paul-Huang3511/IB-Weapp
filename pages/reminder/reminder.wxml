@@ -1,0 +1,170 @@
+<!--pages/reminder/reminder.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <view class="header">
+    <text class="title">提醒设置</text>
+  </view>
+
+  <!-- 默认提醒时间 -->
+  <view class="section">
+    <view class="section-title">默认提醒设置</view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">任务截止前提醒</text>
+        <text class="setting-desc">默认的提前提醒时间</text>
+      </view>
+      <picker
+        range="{{remindOptions}}"
+        range-key="label"
+        value="{{remindTimeIndex}}"
+        bindchange="onRemindTimeChange"
+      >
+        <view class="picker-value">
+          {{remindTimeLabel}}
+          <icon type="waiting" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">提醒时间</text>
+        <text class="setting-desc">每天推送提醒的时间点</text>
+      </view>
+      <picker
+        mode="time"
+        value="{{reminderTime}}"
+        bindchange="onReminderTimeChange"
+      >
+        <view class="picker-value">
+          {{reminderTime}}
+          <icon type="waiting" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 消息推送设置 -->
+  <view class="section">
+    <view class="section-title">消息推送</view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">每日摘要</text>
+        <text class="setting-desc">每天推送今日任务清单</text>
+      </view>
+      <switch
+        checked="{{dailySummary}}"
+        bindchange="onDailySummaryChange"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">周预览</text>
+        <text class="setting-desc">每周日推送下周预览</text>
+      </view>
+      <switch
+        checked="{{weeklyPreview}}"
+        bindchange="onWeeklyPreviewChange"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">项目提醒</text>
+        <text class="setting-desc">项目任务更新时提醒</text>
+      </view>
+      <switch
+        checked="{{projectReminder}}"
+        bindchange="onProjectReminderChange"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">CAS 活动提醒</text>
+        <text class="setting-desc">CAS 活动记录提醒</text>
+      </view>
+      <switch
+        checked="{{casReminder}}"
+        bindchange="onCasReminderChange"
+        color="#667eea"
+      />
+    </view>
+  </view>
+
+  <!-- 高级提醒 -->
+  <view class="section">
+    <view class="section-title">高级提醒</view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">高优先级任务提醒</text>
+        <text class="setting-desc">高优先级任务额外提醒</text>
+      </view>
+      <switch
+        checked="{{highPriorityReminder}}"
+        bindchange="onHighPriorityReminderChange"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">逾期任务提醒</text>
+        <text class="setting-desc">已逾期任务持续提醒</text>
+      </view>
+      <switch
+        checked="{{overdueReminder}}"
+        bindchange="onOverdueReminderChange"
+        color="#667eea"
+      />
+    </view>
+  </view>
+
+  <!-- 提醒方式 -->
+  <view class="section">
+    <view class="section-title">提醒方式</view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">声音</text>
+        <text class="setting-desc">提醒时播放提示音</text>
+      </view>
+      <switch
+        checked="{{soundReminder}}"
+        bindchange="onSoundReminderChange"
+        color="#667eea"
+      />
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">震动</text>
+        <text class="setting-desc">提醒时震动反馈</text>
+      </view>
+      <switch
+        checked="{{vibrateReminder}}"
+        bindchange="onVibrateReminderChange"
+        color="#667eea"
+      />
+    </view>
+  </view>
+
+  <!-- 测试按钮 -->
+  <view class="test-section">
+    <button class="test-btn" bindtap="onTestReminder">
+      <text>🔔</text>
+      测试提醒
+    </button>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip">
+    <text>注意：微信小程序的消息推送需要用户授权订阅消息</text>
+  </view>
+</view>

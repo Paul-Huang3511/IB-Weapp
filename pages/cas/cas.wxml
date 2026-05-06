@@ -1,0 +1,94 @@
+<!--pages/cas/cas.wxml-->
+<view class="container {{darkMode ? 'dark' : ''}}">
+  <!-- 用户信息头部 -->
+  <view class="user-header" wx:if="{{userInfo}}">
+    <view class="user-avatar">
+      <text>{{avatarText}}</text>
+    </view>
+    <view class="user-info">
+      <text class="user-name">{{userInfo.nickname || userInfo.username}}</text>
+      <text class="user-system">CAS 记录</text>
+    </view>
+  </view>
+
+  <!-- CAS 进度概览 -->
+  <view class="progress-overview">
+    <view class="progress-title">CAS 活动进度</view>
+    <view class="progress-cards">
+      <view class="progress-card">
+        <text class="progress-value">{{totalHours}}</text>
+        <text class="progress-label">总时长(小时)</text>
+      </view>
+      <view class="progress-card">
+        <text class="progress-value">{{activityCount}}</text>
+        <text class="progress-label">活动数量</text>
+      </view>
+      <view class="progress-card">
+        <text class="progress-value">{{completedCount}}</text>
+        <text class="progress-label">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view
+      class="filter-tab {{filterType === 'all' ? 'active' : ''}}"
+      data-type="all"
+      bindtap="onFilterChange"
+    >全部</view>
+    <view
+      class="filter-tab {{filterType === 'creativity' ? 'active' : ''}}"
+      data-type="creativity"
+      bindtap="onFilterChange"
+    >创造</view>
+    <view
+      class="filter-tab {{filterType === 'activity' ? 'active' : ''}}"
+      data-type="activity"
+      bindtap="onFilterChange"
+    >行动</view>
+    <view
+      class="filter-tab {{filterType === 'service' ? 'active' : ''}}"
+      data-type="service"
+      bindtap="onFilterChange"
+    >服务</view>
+  </view>
+
+  <!-- CAS 活动列表 -->
+  <scroll-view class="activity-list" scroll-y enable-flex>
+    <view wx:if="{{filteredActivities.length === 0}}" class="empty-state">
+      <text class="empty-icon">🎯</text>
+      <text class="empty-text">暂无 CAS 活动</text>
+      <text class="empty-hint">点击"添加活动"开始记录你的 CAS 经历</text>
+    </view>
+
+    <view
+      class="activity-card"
+      wx:for="{{filteredActivities}}"
+      wx:key="id"
+      bindtap="onActivityTap"
+      data-id="{{item.id}}"
+    >
+      <view class="activity-header">
+        <text class="activity-title">{{item.title}}</text>
+        <view class="activity-badge {{item.type}}">{{getTypeLabel(item.type)}}</view>
+      </view>
+      <view class="activity-info">
+        <text class="info-item">📅 {{item.date}}</text>
+        <text class="info-item">⏱️ {{item.duration}}小时</text>
+      </view>
+      <view class="activity-desc">{{item.description}}</view>
+      <view class="activity-footer">
+        <view class="activity-status {{item.completed ? 'completed' : 'pending'}}">
+          {{item.completed ? '已完成' : '进行中'}}
+        </view>
+        <view class="delete-btn" catchtap="onDeleteActivity" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 添加按钮 -->
+  <view class="fab" bindtap="onAddActivity">
+    <text>+</text>
+  </view>
+</view>
